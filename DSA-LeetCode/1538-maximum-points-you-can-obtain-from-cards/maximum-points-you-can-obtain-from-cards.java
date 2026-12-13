@@ -1,24 +1,21 @@
 class Solution {
-    public int maxScore(int[] nums, int k) {
-        int sum=0;
+    public int maxScore(int[] arr, int k) {
         int ans=0;
-        int total=0;
-        int size=nums.length-k;
-        for(int i= 0 ; i< nums.length ; i++){
-            total+=nums[i];
+        int curr=0;
+        int sum=0;
+        for(int i= 0 ; i < arr.length ; i++)sum+=arr[i];
+        for(int i =0 ; i < arr.length-k ; i++){
+            curr+=arr[i];
         }
-        
-        for(int i= 0 ; i < size ;i++){
-            sum+=nums[i];
+        ans=Math.max(ans,sum-curr);
+        int index=0;
+
+        for(int i = arr.length-k ; i < arr.length ; i++){
+            curr-=arr[index];
+            curr+=arr[i];
+            index++;
+            ans=Math.max(ans,sum-curr);
         }
-       
-            ans=Math.max(ans,total-sum);
-
-        for(int i=size ; i < nums.length ;i++){
-            sum+=nums[i];
-            sum-=nums[i-size];
-            ans=Math.max(ans,total-sum);
-
-        }return ans;
+        return ans;
     }
 }
